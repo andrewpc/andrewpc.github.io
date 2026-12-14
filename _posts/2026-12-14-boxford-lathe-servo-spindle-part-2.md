@@ -25,7 +25,7 @@ mounting, 0-10 V control and the pulley design.
 
 ## The machined pulley
 
-I had the version 10 pulley from part 1 machined by JLCCNC in 6061, with the
+I had the pulley from part 1 machined by JLCCNC in 6061, with the
 ±0.05 mm tolerance, threads cut, a 2D drawing for the bore and keyway, and no
 finish. It slid onto the 19 mm shaft with the key engaged and no fettling.
 
@@ -37,9 +37,8 @@ As fitted:
 
 ![Side view along the panel: the pulley hub with a set screw, the plate's button-head screws, and the belt running in line](/assets/images/posts/boxford-lathe-servo-spindle-part-2/pulley-side-view.jpg)
 
-The belt line matched the 3D-printed test fit. I still need to do the final
-alignment and tension check, measuring from the panel to the belt at two
-points on the straight run.
+The belt line matched the 3D-printed test fit, and the final belt alignment
+is done.
 
 ## Direction
 
@@ -180,13 +179,7 @@ What I checked:
 - Same wiring with Input 15 assigned to **Door** alarm, inverted: homing and
   jobs run normally, with no alarm at boot.
 
-Masso's first explanation was boot timing: all inputs read Low at boot and
-inversion is applied a few seconds later, so an inverted alarm input looks
-active at power-up. The Spindle Motor Alarm latches and only homing clears it,
-but the alarm blocks homing. My suspicion is simpler: the Masso treats a raw
-High on that input as a fault whatever the invert setting says. I've sent
-Masso the details and asked whether an inverted (normally closed) Spindle
-Motor Alarm is supported, and if not, how they recommend wiring one.
+The cause is still under investigation, and I'm waiting on Masso support.
 
 The other option is to set the drive's ALRM to normally open
 (`P2.022 = 0x0107`) and leave the Masso input non-inverted. That works with
@@ -207,7 +200,7 @@ back panel is open.
 
 ## Next: part 3
 
-Still to do: the final belt alignment and tension check, a parameter backup
+Still to do: a parameter backup
 from ASDA-Soft, and the first real cuts. Part 3 will cover cutting results:
 how the servo holds speed under load compared with the old induction motor
 and VFD, and whether the gains from auto tune need touching.
