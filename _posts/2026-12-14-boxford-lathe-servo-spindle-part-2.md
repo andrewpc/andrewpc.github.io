@@ -32,7 +32,6 @@ finish. It slid onto the 19 mm shaft with the key engaged and no fettling.
 As fitted:
 
 - two M6 cup-point set screws, one over the key and one at 90°
-- M6 screw and washer into the shaft's end tap as a stop
 - Gates XPZ 950 belt on the 115 mm spindle pulley
 
 ![Side view along the panel: the pulley hub with a set screw, the plate's button-head screws, and the belt running in line](/assets/images/posts/boxford-lathe-servo-spindle-part-2/pulley-side-view.jpg)
