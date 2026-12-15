@@ -1,5 +1,5 @@
 ---
-title: "Servo spindle for my Boxford TCL 240 CNC lathe, part 2: machined pulley, speed scaling, reverse and an alarm input gotcha"
+title: "Servo spindle for my Boxford TCL 240 CNC lathe, part 2: machined pulley, speed scaling, reverse and drive alarm wiring"
 date: 2026-12-14 21:00:00 +1100
 description: >-
   Part 2 of the Delta ASDA-E3 servo spindle conversion on my Boxford TCL 240:
@@ -11,12 +11,11 @@ tags: [cnc, lathe, servo, delta-asda, masso]
 image: /assets/images/posts/boxford-lathe-servo-spindle-part-2/drive-layout-front.jpg
 ---
 
-The servo spindle on my Boxford TCL 240 is now fully commissioned. The
-machined pulley fitted first time, the Masso's S word matches spindle rpm,
-M3/M4/M5 switch the servo on, reverse it and turn it off with no relays, and
-the drive's alarm output trips the Masso's Spindle Motor Alarm. That last one
-took a pull-up resistor: my first wiring either couldn't see a fault or
-blocked homing.
+The servo spindle on my Boxford TCL 240 is now commissioned. The machined
+pulley is fitted, the Masso's S word matches spindle rpm, M3/M4/M5 switch the
+servo on, reverse it and turn it off without relays, and the drive's alarm
+output trips the Masso's Spindle Motor Alarm. The alarm needed a pull-up
+resistor; without it the Masso either couldn't see a fault or wouldn't home.
 
 [Part 1](/2026/11/22/boxford-lathe-servo-spindle-part-1/) covers the parts,
 mounting, 0-10 V control and the pulley design.
@@ -27,7 +26,7 @@ mounting, 0-10 V control and the pulley design.
 
 I had the pulley from part 1 machined by JLCCNC in 6061, with the
 ±0.05 mm tolerance, threads cut, a 2D drawing for the bore and keyway, and no
-finish. It slid onto the 19 mm shaft with the key engaged and no fettling.
+finish. It fitted the 19 mm shaft and key without any rework.
 
 As fitted:
 
@@ -41,8 +40,8 @@ is done.
 
 ## Direction
 
-With the belt on, M3 ran the spindle backwards. The fix is on the drive, not
-the wiring. In `P1.001`, the Z digit inverts the command direction:
+With the belt on, M3 ran the spindle backwards. I fixed it on the drive: in
+`P1.001`, the Z digit inverts the command direction.
 
 | Parameter | Before | After |
 |---|---|---|
@@ -94,15 +93,15 @@ chuck fitted, about two motor turns of travel and an estimation speed of
 | `P2.006` speed integral | 100 | 9 |
 | `P2.025` / `P2.049` | 1 | 0.8 |
 
-It didn't need any notch filters. The inertia ratio is the big one: the
-spindle and chuck reflected through the belt are over 50 times the rotor
-inertia. After the tune it runs really well. If it sags
-under a heavy cut, I'll raise `P2.031` a step.
+No notch filters were needed. The main change is the inertia ratio: the
+spindle and chuck, reflected through the belt, are over 50 times the rotor
+inertia. The spindle runs well with the new gains. If speed drops under a
+heavy cut, I'll raise `P2.031` a step.
 
 ## Servo on and reverse with no relays
 
 In part 1 the servo was on whenever the drive had power (`P2.010 = 0x0001`),
-and I'd planned relays for servo-on and reverse. In the end I didn't need any.
+and I'd planned relays for servo-on and reverse. Neither needed one.
 
 In Analogue spindle mode, the Masso G3's two spindle optocouplers follow
 M3/M4/M5: the CW opto turns on with M3 and the CCW opto with M4. They're NPN
@@ -135,13 +134,13 @@ servo **off**.
 
 The pin order matters. Masso's docs don't spell out collector and emitter for
 the spindle optos, but their Delta MS300 VFD example shows 5 = CW, 7 = CCW and
-4/6 = common, and that's what worked.
+4/6 = common, which matched my wiring.
 
 Result: M3 runs forward, M4 runs reverse, and M5 turns the servo off. The
 trade-off is that M5 now lets the spindle coast to a stop rather than ramping
 down under power, and the chuck turns freely by hand when it's stopped.
 
-## The alarm input gotcha
+## Drive alarm wiring
 
 The E3's ALRM output (CN1 27/28) is closed when the drive is healthy and opens
 on a fault. That's the drive's default (`P2.022 = 0x0007`), and I wanted to
@@ -183,11 +182,11 @@ The bottom of the wiring diagram in the previous section shows it.
 ![The Masso G3's input terminals with a small resistor bridging Input 15 and the +12 V power terminal](/assets/images/posts/boxford-lathe-servo-spindle-part-2/masso-input15-pullup.jpg)
 
 The machine now homes and runs normally, and pulling the ALRM wire trips the
-Spindle Motor Alarm as it should.
+Spindle Motor Alarm.
 
-## Next: part 3
+## Part 3
 
-Still to do: a parameter backup
-from ASDA-Soft, and the first real cuts. Part 3 will cover cutting results:
-how the servo holds speed under load compared with the old induction motor
-and VFD, and whether the gains from auto tune need touching.
+Still to do: a parameter backup from ASDA-Soft and the first real cuts.
+Part 3 will cover cutting results: how the servo holds speed under load
+compared with the old induction motor and VFD, and whether the auto tune
+gains need changing.
