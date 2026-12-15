@@ -21,7 +21,7 @@ a single Python file with no dependencies that can upload files, watch a folder
 and upload whatever changes, read the tool table and show live machine status.
 
 It's unofficial and experimental. I've only tested it on my own controller in
-Lathe mode, so treat everything below as "works on my machine" until someone
+Lathe mode, so treat everything below as tested on one machine only until someone
 tries it on a mill, router or plasma table.
 
 ## What MASSO Link was missing
@@ -134,7 +134,7 @@ it's probably in feed hold.
 python masso_udp_client.py --host 192.168.1.x --monitor --duration 30
 ```
 
-### Tools for poking at the protocol
+### Tools for working out the protocol
 
 Most of the client exists to help work out the rest of the protocol:
 
@@ -148,7 +148,7 @@ I've written up everything I know in
 [PROTOCOL_SPEC.md](https://github.com/andrewpc/masso-link-protocol-client/blob/main/PROTOCOL_SPEC.md),
 including which parts are still guesses.
 
-## Things that bit me
+## Problems I hit
 
 - **The reply port.** Replies go to port 11000, not necessarily back to the
   port you sent from, so the client has to listen there.

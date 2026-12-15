@@ -87,8 +87,7 @@ I masked the bed and the spindle nose, then primed everything.
 
 ![The stand in white primer, with the bed and spindle masked in blue tape and a primed cover panel on the floor](/assets/images/posts/boxford-lathe-restoration/primer.jpg)
 
-For the top coat I used green Rust-Oleum enamel, for no better reason than
-that I like it. A few coats later it had the deep gloss I was after.
+For the top coat I used green Rust-Oleum enamel. A few coats later it had the deep gloss I was after.
 
 ![The stand in gloss green enamel, still masked](/assets/images/posts/boxford-lathe-restoration/green.jpg)
 
@@ -164,8 +163,8 @@ the end of it.
 
 From buying it in mid January to the finished tray in early March took about
 seven weeks of evenings and weekends, with the riser block, the strut and other
-small jobs running on until about June. The result is a machine that looks the part,
-has wiring I trust, and has an e-stop that actually cuts the power.
+small jobs running on until about June. The result is a clean machine with wiring I trust and an e-stop that cuts
+the power.
 
 ![The finished lathe in the workshop, with the guard open and the tailstock in place](/assets/images/posts/boxford-lathe-restoration/hero.jpg)
 

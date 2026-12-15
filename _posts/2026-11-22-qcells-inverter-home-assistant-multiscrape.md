@@ -45,7 +45,7 @@ which you can see in the browser's developer tools. These are the ones I use:
 which is what I use to charge the battery from the grid.
 
 These endpoints aren't documented, so a firmware update could change them.
-Treat this as "works on my inverter", and check your own in the browser first.
+I've only tested them on my inverter, so check yours in the browser first.
 
 ## Why Multiscrape
 
@@ -254,7 +254,7 @@ On the wall tablet, the power-flow card shows a small "Timed" or "Self" label
 under the solar circle, taken from `sensor.qcells_energy_policy`, so I can see
 at a glance which mode the inverter is in.
 
-## Gotchas I hit with Multiscrape 9.x
+## Problems I hit with Multiscrape 9.x
 
 - **Entity IDs come from `unique_id`, not `name`.** The battery sensor is
   `sensor.qcell_battery_percentage_raw`, not `sensor.battery_percentage`.

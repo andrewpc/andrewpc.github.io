@@ -183,11 +183,11 @@ Instead I used the drive's zero-speed clamp, with no extra wiring:
   closed input, so with nothing wired it's always active.
 - `P1.038 = 50`: anything under 50 rpm counts as zero speed.
 
-That killed the creep, but now M5 stopped the motor abruptly, because the
+That stopped the creep, but now M5 stopped the motor abruptly, because the
 clamp acts on the raw analog command by default. Bit 10 of `P2.065` makes the
 clamp ramp down through the `P1.035` decel time instead.
 
-One gotcha: the manual gives `P2.065`'s default as `0x0300`, but on my drive
+One thing to watch: the manual gives `P2.065`'s default as `0x0300`, but on my drive
 it read `0x0104` in ASDA-Soft. Setting the whole register from the manual's
 value would have changed other bits. Adding bit 10 to my drive's actual value
 gave:
@@ -196,7 +196,7 @@ gave:
 P2.065 = 0x0504
 ```
 
-Now the motor ramps down smoothly on M5 and holds still. Lesson: for bit-field
+Now the motor ramps down smoothly on M5 and holds still. For bit-field
 registers, read the drive's current value before writing a new one.
 
 ### Other wiring
@@ -240,9 +240,9 @@ were from the side panel and some from the swinging plate, which stands about
 So the belt centre sits about 2.4 mm inside the end of the servo shaft, which
 also keeps the belt load close to the bearing.
 
-### Design (Fusion version 10)
+### Design
 
-![Section through the version 10 pulley on the servo shaft: Ø38 hub, 28 mm on the shaft, 5.6 mm past the shaft end, 16 mm rim centred 23.6 mm from the plate face](/assets/images/posts/boxford-lathe-servo-spindle-part-1/pulley-v10-section.svg)
+![Section through the pulley on the servo shaft: Ø38 hub, 28 mm on the shaft, 5.6 mm past the shaft end, 16 mm rim centred 23.6 mm from the plate face](/assets/images/posts/boxford-lathe-servo-spindle-part-1/pulley-v10-section.svg)
 
 | Feature | Value |
 |---|---|
@@ -270,7 +270,7 @@ A few of these came out of specific problems along the way:
   miss in a model, so it's worth checking before ordering.
 - **Hub diameter.** With a Ø35 hub, the set screw over the key would only have
   had about 5 mm of aluminium to thread into. Ø40 felt like too much material,
-  so version 10 uses Ø38, which gives about 6.7 mm over the keyway.
+  so I used Ø38, which gives about 6.7 mm over the keyway.
 - **Adjustment.** There's about 3 mm of inward and 5 mm of comfortable outward
   travel on the shaft, so I can still fine-tune the belt line on the machine.
 
@@ -297,7 +297,7 @@ measure from the panel to the belt at two points along the straight run.
 
 ## What's next
 
-- **Order the pulley.** Version 10 is ready to send to the machining service
+- **Order the pulley.** The design is ready to send to the machining service
   in 6061 aluminium, with threads cut and a 2D drawing for the bore and
   keyway tolerances. Before ordering I'll measure over the key with calipers
   to confirm the keyway depth.

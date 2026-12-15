@@ -76,6 +76,11 @@ Copy `_templates/post.md`. Fields:
 
 - Write in the first person as Andrew ("I"), since it's his blog. Keep a plain,
   practical voice: no hype, no "In today's fast-paced world".
+- No cheesy or jokey wording, in titles, headings or body text. Andrew doesn't
+  like it. That means no "gotcha", "the culprit", "spoiler", "rabbit hole",
+  "the big one", "no fettling", "as it should", "and that's it!", puns, or
+  exclamation marks. Titles and headings say plainly what the section covers
+  (e.g. "Drive alarm wiring", not "An alarm input gotcha").
 - Lead with the point. The first paragraph says what the problem or finding was
   and what fixed it, so a skimmer gets the answer.
 - Suggested shape for **troubleshooting** posts:

@@ -61,7 +61,7 @@ Trying to save **Status > System Logs > Settings** crashed the same way.
 
 I spent a while chasing things that turned out to be side effects:
 
-- **pfBlockerNG.** It's a common culprit after upgrades, but the upgrade log
+- **pfBlockerNG.** It's a common cause of problems after upgrades, but the upgrade log
   showed it reinstalled cleanly.
 - **A half-finished upgrade.** I suspected this because the log stopped at the
   reboot, but `/etc/version` and `uname -a` both showed 26.07.2. The upgrade

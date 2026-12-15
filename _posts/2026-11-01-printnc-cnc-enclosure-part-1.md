@@ -168,7 +168,7 @@ slightly from the original 1200 x 1000 x 830 plan:
   against the wall.
 - The uprights are 720 mm, giving an overall height of 800 mm.
 
-That extra width brought a bonus: about 95 mm of clearance either side of the
+The extra width also gives about 95 mm of clearance either side of the
 machine, so I could centre it rather than offset it towards the cable chain side.
 
 At the back, the bottom back rail sits partly under the ends of the Y tubes,
