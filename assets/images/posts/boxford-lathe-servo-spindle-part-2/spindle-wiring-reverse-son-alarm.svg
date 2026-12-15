@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1010" viewBox="0 0 1000 1010" font-family="Arial, Helvetica, sans-serif" font-size="14" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1000" height="1010" fill="#fff"/>
+<text x="30" y="38" font-size="22" font-weight="bold">Spindle wiring: Masso G3 + ASDA-E3 (reverse, servo on, alarm)</text>
+<text x="30" y="62" font-size="13" fill="#555">M3: servo on. M4: servo on + reverse (via the diode). M5: servo off, spindle coasts to a stop and turns freely by hand.</text>
+
+<!-- Masso -->
+<rect x="30" y="100" width="260" height="370" rx="8" fill="#eef3fb" stroke="#2b5797" stroke-width="2"/>
+<text x="45" y="128" font-size="17" font-weight="bold">Masso G3</text>
+<text x="45" y="146" font-size="12" fill="#555">spindle connector, Analogue mode</text>
+<text x="45" y="185">Pin 1  0-10 V</text><circle cx="290" cy="180" r="5" fill="#2b5797"/>
+<text x="45" y="220">GND</text><circle cx="290" cy="215" r="5" fill="#2b5797"/>
+
+<rect x="45" y="245" width="230" height="95" rx="6" fill="#fff" stroke="#2e7d32" stroke-dasharray="5 3"/>
+<text x="55" y="264" font-weight="bold" fill="#2e7d32">CW opto (pins 4 + 5)</text>
+<text x="55" y="295">pin 5 (collector)</text><circle cx="290" cy="290" r="5" fill="#2e7d32"/>
+<text x="55" y="325">pin 4 (emitter)</text><circle cx="290" cy="320" r="5" fill="#2e7d32"/>
+<g stroke="#2e7d32" stroke-width="2" fill="none"><line x1="190" y1="280" x2="190" y2="330" stroke-width="3"/><path d="M190 297 L230 290 H285 M190 313 L230 320 H285 M222 315 L230 320 L220 323"/></g>
+
+<rect x="45" y="355" width="230" height="95" rx="6" fill="#fff" stroke="#c77700" stroke-dasharray="5 3"/>
+<text x="55" y="374" font-weight="bold" fill="#c77700">CCW opto (pins 6 + 7)</text>
+<text x="55" y="405">pin 7 (collector)</text><circle cx="290" cy="400" r="5" fill="#c77700"/>
+<text x="55" y="435">pin 6 (emitter)</text><circle cx="290" cy="430" r="5" fill="#c77700"/>
+<g stroke="#c77700" stroke-width="2" fill="none"><line x1="190" y1="390" x2="190" y2="440" stroke-width="3"/><path d="M190 407 L230 400 H285 M190 423 L230 430 H285 M222 425 L230 430 L220 433"/></g>
+
+<!-- CN1 -->
+<rect x="720" y="100" width="250" height="370" rx="8" fill="#f2f2f2" stroke="#333" stroke-width="2"/>
+<text x="735" y="128" font-size="17" font-weight="bold">ASDA-E3 CN1</text>
+<text x="735" y="146" font-size="12" fill="#555">solder-cup plug</text>
+<circle cx="720" cy="180" r="5" fill="#2b5797"/><text x="735" y="185">20  V_REF</text>
+<circle cx="720" cy="215" r="5" fill="#2b5797"/><text x="735" y="220">19  GND</text>
+<circle cx="720" cy="250" r="5" fill="#d32f2f"/><text x="735" y="255" font-weight="bold">11  COM+</text>
+<circle cx="720" cy="290" r="5" fill="#2e7d32"/><text x="735" y="295" font-weight="bold">9  DI1 (SON)</text>
+<circle cx="720" cy="400" r="5" fill="#c77700"/><text x="735" y="405" font-weight="bold">10  DI2 (CMDINV)</text>
+<text x="735" y="330" font-size="11" fill="#555">A DI turns ON when its pin</text>
+<text x="735" y="344" font-size="11" fill="#555">is pulled to 24 V 0 V (~3 mA)</text>
+
+<!-- wires -->
+<g fill="none" stroke-width="3">
+<path d="M295 180 H715" stroke="#2b5797"/>
+<path d="M295 215 H715" stroke="#2b5797"/>
+<path d="M295 290 H715" stroke="#2e7d32"/>
+<path d="M295 400 H715" stroke="#c77700"/>
+<path d="M295 320 H340 M295 430 H340 M340 320 V390 A10 10 0 0 1 340 410 V630 H375" stroke="#111"/>
+<path d="M615 595 H650 V410 A10 10 0 0 0 650 390 V300 A10 10 0 0 0 650 280 V250 H715" stroke="#d32f2f"/>
+<!-- diode leads -->
+<path d="M500 290 V330 M500 360 V400" stroke="#555"/>
+</g>
+<text x="440" y="172" font-size="12" fill="#2b5797">existing 0-10 V pair</text>
+<circle cx="340" cy="430" r="5" fill="#111"/>
+<circle cx="500" cy="290" r="5" fill="#555"/><circle cx="500" cy="400" r="5" fill="#555"/>
+<!-- diode: anode top (pin 9), cathode bottom (pin 10 line) -->
+<path d="M486 330 H514 L500 356 Z" fill="#555"/>
+<line x1="484" y1="358" x2="516" y2="358" stroke="#555" stroke-width="4"/>
+<text x="525" y="340" font-weight="bold">1N4004</text>
+<text x="525" y="356" font-size="11" fill="#555">band (cathode) on</text>
+<text x="525" y="370" font-size="11" fill="#555">Masso pin 7 side</text>
+<text x="360" y="283" font-size="12" fill="#2e7d32">Masso 5 to CN1 9</text>
+<text x="360" y="393" font-size="12" fill="#c77700">Masso 7 to CN1 10</text>
+<text x="325" y="480" font-size="12" fill="#111" transform="rotate(90 325 480)">Masso 4 + 6 to 0 V</text>
+<text x="640" y="560" font-size="12" fill="#d32f2f" transform="rotate(-90 640 560)">+24 V to COM+</text>
+
+<!-- Mean Well -->
+<rect x="380" y="520" width="230" height="130" rx="8" fill="#fff6e8" stroke="#8a5a00" stroke-width="2"/>
+<text x="395" y="548" font-size="17" font-weight="bold">Mean Well HDR-15-24</text>
+<text x="395" y="566" font-size="12" fill="#555">24 V DC, DIN rail</text>
+<text x="395" y="600">+V</text><circle cx="610" cy="595" r="5" fill="#d32f2f"/>
+<text x="395" y="635">-V (0 V)</text><circle cx="380" cy="630" r="5" fill="#111"/>
+<path d="M440 650 V668" stroke="#999" stroke-width="2"/>
+<text x="395" y="684" font-size="12" fill="#555">L / N in from the cabinet's switched mains</text>
+
+<!-- params -->
+<rect x="680" y="520" width="290" height="130" rx="8" fill="#fff" stroke="#333"/>
+<text x="695" y="545" font-weight="bold">Drive parameters</text>
+<text x="695" y="570">P2.010 = 0x0101 : DI1 = SON, NO</text>
+<text x="695" y="590">P2.011 = 0x0106 : DI2 = CMDINV, NO</text>
+<text x="695" y="608">P2.022 = 0x0007 : DO5 = ALRM, NC</text>
+<text x="695" y="626" font-size="12" fill="#555">Power cycle the drive after changing.</text>
+<text x="695" y="642" font-size="12" fill="#555">Wire pin 9 before setting 0x0101.</text>
+
+<text x="30" y="508" font-size="13" font-weight="bold" fill="#2e7d32">Pin order confirmed</text>
+<text x="30" y="528" font-size="12" fill="#333">From Masso's Delta MS300 example</text>
+<text x="30" y="544" font-size="12" fill="#333">(NPN / sink, same as the E3):</text>
+<text x="30" y="560" font-size="12" fill="#333">5 = CW, 7 = CCW, 4 and 6 = common.</text>
+<text x="30" y="576" font-size="12" fill="#333">Diode can sit across Masso 5 and 7.</text>
+<text x="30" y="626" font-size="12" fill="#555">Mean Well 0 V does not join</text>
+<text x="30" y="642" font-size="12" fill="#555">Masso GND: the optos isolate them.</text>
+
+<!-- ===== Spindle alarm (Masso ticket 45870, 2026-12-15) ===== -->
+<line x1="30" y1="705" x2="970" y2="705" stroke="#bbb" stroke-dasharray="6 4"/>
+<text x="30" y="732" font-size="18" font-weight="bold" fill="#6a1b9a">Spindle alarm: pull-up wiring (Masso support, Dec 2026)</text>
+<text x="30" y="752" font-size="12" fill="#555">Replaces the old "+12 V to CN1 28, CN1 27 to Input 15, inverted" wiring.</text>
+
+<rect x="30" y="770" width="260" height="170" rx="8" fill="#eef3fb" stroke="#2b5797" stroke-width="2"/>
+<text x="45" y="796" font-size="17" font-weight="bold">Masso G3</text>
+<text x="45" y="812" font-size="12" fill="#555">input + aux power terminals</text>
+<text x="45" y="845">+12 V</text><circle cx="290" cy="840" r="5" fill="#d32f2f"/>
+<text x="45" y="880" font-weight="bold">Input 15</text><circle cx="290" cy="875" r="5" fill="#6a1b9a"/>
+<text x="45" y="915">GND</text><circle cx="290" cy="910" r="5" fill="#111"/>
+
+<rect x="720" y="770" width="250" height="170" rx="8" fill="#f2f2f2" stroke="#333" stroke-width="2"/>
+<text x="735" y="796" font-size="17" font-weight="bold">ASDA-E3 CN1</text>
+<text x="735" y="812" font-size="12" fill="#555">DO5 = ALRM, closed when healthy</text>
+<circle cx="720" cy="875" r="5" fill="#6a1b9a"/><text x="735" y="880" font-weight="bold">28  ALRM+ (white)</text>
+<circle cx="720" cy="910" r="5" fill="#111"/><text x="735" y="915" font-weight="bold">27  ALRM- (black)</text>
+<!-- contact symbol inside drive -->
+<g stroke="#333" stroke-width="2" fill="none"><path d="M935 875 V884 M935 901 V910 M935 884 L943 900 M935 875 H925 M935 910 H925"/></g>
+
+<g fill="none" stroke-width="3">
+<path d="M295 840 H420" stroke="#d32f2f"/>
+<path d="M295 875 H715" stroke="#6a1b9a"/>
+<path d="M295 910 H715" stroke="#111"/>
+<path d="M420 840 V848 M420 867 V875" stroke="#555" stroke-width="2"/>
+</g>
+<!-- resistor between +12 V and Input 15 -->
+<path d="M420 848 L428 851 L412 855 L428 859 L412 863 L420 867" fill="none" stroke="#555" stroke-width="2"/>
+<circle cx="420" cy="875" r="5" fill="#6a1b9a"/>
+<text x="436" y="850" font-weight="bold">1.5 kΩ, 0.5 W pull-up</text>
+<text x="436" y="866" font-size="11" fill="#555">Input 15 to +12 V (~8 mA when healthy)</text>
+<text x="470" y="900" font-size="12" fill="#6a1b9a">Input 15 to CN1 28</text>
+<text x="470" y="930" font-size="12" fill="#111">Masso GND to CN1 27</text>
+
+<rect x="30" y="952" width="940" height="50" rx="6" fill="#faf5fc" stroke="#6a1b9a"/>
+<text x="45" y="972" font-size="13"><tspan font-weight="bold">Healthy:</tspan> ALRM closed, Input 15 pulled Low.  <tspan font-weight="bold">Fault or broken wire:</tspan> ALRM open, pull-up takes Input 15 High.</text>
+<text x="45" y="992" font-size="13">Masso: Input 15 = Spindle Motor Alarm (Door alarm also works), <tspan font-weight="bold">NOT inverted</tspan>. Alarm trips on a Low to High edge. Drive P2.022 stays 0x0007.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyYjhjNDU5Yi1lYzFiLTRhM2MtOTlkYS1iNGE2YzkzMzg5YjQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNahspsg3F5mh59petbEYGMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyM2NjYjRkNy02ZjY4LTQ5NGItYTU1ZS0zNGU1M2I0YmYwMjFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNog3bl8xot4KJ3NzEOiptywwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghjtiZ9jLAdNyhIkj+7lC4RaG2zj/glgzQinVql76QhikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaK4tdZcbKiLiBYiQo6aAdeAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAKrRb5HIgnuT26ClvpfJzL0DdPlCOiV9km3XRZpMLUiZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSPuZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjJiOGM0NTliLWVjMWItNGEzYy05OWRhLWI0YTZjOTMzODliNC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjgzZGQxNmE1LTBjNmEtNGM5Ni04ZmY1LTMyYjQzMzE4MDg3YXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCGO2Jn2MsB03KEiSP7uULhFobbOP+CWDNCKdWqXvpCGKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggXZFuMvu0CS2RX+sx08RXd6l+QbjoEJPwxGt2E+WHDzCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggyjCfnkNSG+ZfREbDqGAnjKFCdZmMYzPXaiuQvDPaMwN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEZ0j1XcNiUdZLO+d0SW1eT57E3Td3LadWziZWSKBX/3WxMKRnb6Ly9cuqfoBkN312nuUtjl8Vuhx5gzBV0ta6I=</c2pa:manifest></metadata></svg>
