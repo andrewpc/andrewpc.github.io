@@ -16,7 +16,7 @@ spindle behind the pulley, and read it with two Optek OPB981 slotted optical
 sensors held in 3D-printed brackets. One sensor reads the ring of holes and the
 other reads the index notch. The Masso G3 reads spindle speed from them, and
 after some calibration S500 to S2000 all read within half a percent. Getting
-there took an adjustable test rig, several brackets, and a few surprises,
+there took an adjustable test rig, several brackets, and a few corrections,
 including a disc with 99 holes rather than 100.
 
 ![The lathe's original encoder disc behind the spindle pulley, close to the headstock panel](/assets/images/posts/boxford-lathe-spindle-encoder/original-disc.jpg)
@@ -61,7 +61,7 @@ The details that drove the bracket design were:
 
 - **Beam height.** The beam sits 5.97 mm above the bottom of the slot. To put it
   in the middle of the hole ring, the disc edge has to sit about 2 mm from the
-  slot bottom. A 2 mm drill shank in the slot makes a handy depth gauge.
+  slot bottom. A 2 mm drill shank in the slot works as a depth gauge.
 - **Slot width.** With a 3.18 mm slot and a disc about 1.83 mm thick, there's
   only about 0.7 mm of clearance each side. The sensor's height off the panel
   has to be right to a few tenths.
@@ -128,7 +128,7 @@ separate carrier for each sensor:
 
 ![The adjustable base bolted to the panel with both carriers fitted under the disc](/assets/images/posts/boxford-lathe-spindle-encoder/adjustable-base-mounted.jpg)
 
-The rig paid for itself. Things it showed up:
+The rig showed up several problems:
 
 - **The sensor wasn't centred on the disc.** On the first fit the disc ran
   against the panel-side arm of the slot. Feeler gauges showed 1.35 mm on the
@@ -240,7 +240,7 @@ flicker at S100 is mostly the display: at that speed it only sees about 165
 holes a second. None of this affects threading anyway, because the Masso syncs
 Z to what the encoder actually measures, not to what S asked for.
 
-## Where it's at
+## Current state
 
 - The encoder works: the Masso reads spindle speed and index from the two
   sensors, and commanded speeds now match the real spindle speed.
