@@ -5,7 +5,7 @@ description: >-
   Part 2 of the Delta ASDA-E3 servo spindle conversion on my Boxford TCL 240:
   the machined one-piece SPZ pulley, direction and speed scaling, auto tune,
   servo-on and reverse straight from the Masso's spindle optos with no relays,
-  and why the Masso's Spindle Motor Alarm input blocked homing.
+  and wiring the drive alarm to the Masso's Spindle Motor Alarm with a pull-up.
 categories: [project-notes]
 tags: [cnc, lathe, servo, delta-asda, masso]
 image: /assets/images/posts/boxford-lathe-servo-spindle-part-2/drive-layout-front.jpg
@@ -14,9 +14,9 @@ image: /assets/images/posts/boxford-lathe-servo-spindle-part-2/drive-layout-fron
 The servo spindle on my Boxford TCL 240 is now fully commissioned. The
 machined pulley fitted first time, the Masso's S word matches spindle rpm,
 M3/M4/M5 switch the servo on, reverse it and turn it off with no relays, and
-the drive's alarm output reaches the Masso. The one snag was the alarm input:
-wired to the Masso's **Spindle Motor Alarm** input (inverted, fail-safe) it
-blocked homing, so it now sits on a **Door** alarm input instead.
+the drive's alarm output trips the Masso's Spindle Motor Alarm. That last one
+took a pull-up resistor: my first wiring either couldn't see a fault or
+blocked homing.
 
 [Part 1](/2026/11/22/boxford-lathe-servo-spindle-part-1/) covers the parts,
 mounting, 0-10 V control and the pulley design.
@@ -120,7 +120,7 @@ turns on when its pin is pulled to the 0 V of the 24 V I/O supply (about
 - The Mean Well HDR-15-24 feeds +24 V to COM+ (CN1 11). Its 0 V goes to the
   opto emitters and doesn't join Masso GND; the optos isolate the two.
 
-![Wiring diagram: Masso CW opto to CN1 9 (SON), CCW opto to CN1 10 (CMDINV), a 1N4004 from Masso pin 5 to pin 7, Mean Well +24 V to CN1 11 and its 0 V to both opto emitters](/assets/images/posts/boxford-lathe-servo-spindle-part-2/reverse-son-direct-wiring.svg)
+![Wiring diagram: Masso CW opto to CN1 9 (SON), CCW opto to CN1 10 (CMDINV), a 1N4004 from Masso pin 5 to pin 7, Mean Well +24 V to CN1 11 and its 0 V to both opto emitters; below it, the alarm wiring with a 1.5 kΩ pull-up from Masso Input 15 to +12 V](/assets/images/posts/boxford-lathe-servo-spindle-part-2/spindle-wiring-reverse-son-alarm.svg)
 
 Drive parameters:
 
@@ -143,59 +143,47 @@ down under power, and the chuck turns freely by hand when it's stopped.
 
 ## The alarm input gotcha
 
-### Wiring the alarm so it can actually trip
-
 The E3's ALRM output (CN1 27/28) is closed when the drive is healthy and opens
-on a fault (`P2.022 = 0x0007`, normally closed). My first attempt had ALRM+ to
-a Masso input and ALRM- to Masso GND. It read Low and healthy, but lifting
-the wire changed nothing: the Masso input has no pull-up, so an open contact
-also reads Low. It could never see a fault.
+on a fault. That's the drive's default (`P2.022 = 0x0007`), and I wanted to
+keep it: a broken wire or a drive with no power should also show as a fault.
 
-The fix is to power the contact from the Masso's +12 V:
+### First attempt: no pull-up
 
-| CN1 pin | Goes to |
-|---|---|
-| 28 ALRM+ | Masso +12 V |
-| 27 ALRM- | Masso Input 15 |
+ALRM+ to Masso Input 15, ALRM- to Masso GND. The input read Low with the drive
+healthy, but lifting the wire changed nothing. The Masso input has no pull-up,
+so an open contact also reads Low, and it could never see a fault.
 
-Now Input 15 reads High when the drive is healthy and Low when the contact
-opens. Set the input inverted so Low means fault. This is fail-safe: a broken
-wire or a drive with no power also reads as a fault.
+### Second attempt: inverted input, blocked homing
 
-### Spindle Motor Alarm blocked homing
-
-With Input 15 assigned to **Spindle Motor Alarm** and inverted, the input
-showed not-active, the spindle ran normally from MDI, but pressing Home did
+I moved the contact onto the Masso's +12 V (CN1 28 to +12 V, CN1 27 to
+Input 15), so healthy read High and a fault read Low, and set Input 15 to
+**Spindle Motor Alarm**, inverted. The spindle ran fine, but pressing Home did
 nothing and raised "Spindle Motor Alarm". Cycling the E-stop didn't clear it,
-and the drive showed no fault.
+and the drive showed no fault. With Input 15 unassigned, homing worked, so
+the alarm input setup was the problem.
 
-What I checked:
+### The fix: a pull-up resistor, not inverted
 
-- With Input 15 unassigned, homing and a test job ran fine. So the drive and
-  wiring were fine; the input assignment was the problem.
-- The home sensors and the alarm share the Masso's 12 V, but its aux supply is
-  rated 500 mA total and isn't overloaded, so supply sag was unlikely.
-- Same wiring with Input 15 assigned to **Door** alarm, inverted: homing and
-  jobs run normally, with no alarm at boot.
+Masso support explained that the Spindle Motor Alarm triggers on a Low to High
+change, and recommended a pull-up instead of an inverted input:
 
-The cause is still under investigation, and I'm waiting on Masso support.
-
-The other option is to set the drive's ALRM to normally open
-(`P2.022 = 0x0107`) and leave the Masso input non-inverted. That works with
-the Spindle Motor Alarm input, but a broken wire or a dead drive would then go
-unnoticed, so I'd rather not.
-
-### Current setup
-
-| | Setting |
+| From | To |
 |---|---|
-| Drive `P2.022` | `0x0007` (ALRM normally closed, unchanged) |
-| Masso Input 15 | Door alarm, inverted |
+| CN1 28 ALRM+ | Masso Input 15 |
+| CN1 27 ALRM- | Masso GND |
+| 1.5 kΩ 0.5 W resistor | Masso Input 15 to Masso +12 V |
 
-A Door alarm triggers a feed hold, blocks cycle start, and clears itself
-when the input returns, so it does what I need from a drive fault. I haven't
-yet done the wire-pull trip test with this assignment; that's next time the
-back panel is open.
+With the drive healthy, the closed ALRM contact holds Input 15 Low. On a fault,
+or if a wire comes off, the contact opens and the resistor pulls the input
+High. Input 15 is set to **Spindle Motor Alarm**, not inverted, and the drive
+stays at its default.
+
+The bottom of the wiring diagram in the previous section shows it.
+
+![The Masso G3's input terminals with a small resistor bridging Input 15 and the +12 V power terminal](/assets/images/posts/boxford-lathe-servo-spindle-part-2/masso-input15-pullup.jpg)
+
+The machine now homes and runs normally, and pulling the ALRM wire trips the
+Spindle Motor Alarm as it should.
 
 ## Next: part 3
 
