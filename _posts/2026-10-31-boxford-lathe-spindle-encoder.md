@@ -197,6 +197,10 @@ The changes for the final version:
 - An extra M5 socket cap screw near the front holds the bracket down. With
   only the two screws at the back, the front lifted slightly off the panel.
 
+![The finished install: the fixed bracket held by three M5 screws, with both sensors wired and the leads cable-tied](/assets/images/posts/boxford-lathe-spindle-encoder/finished-install.jpg)
+
+![Side view of the finished install, with the edge of the disc running in the sensor slot](/assets/images/posts/boxford-lathe-spindle-encoder/finished-disc-in-slot.jpg)
+
 ## Masso setup and calibration
 
 ### Holes per revolution
@@ -245,7 +249,7 @@ Z to what the encoder actually measures, not to what S asked for.
 - The encoder works: the Masso reads spindle speed and index from the two
   sensors, and commanded speeds now match the real spindle speed.
 - The final fixed bracket, with the raised sensor, 2.5° seat lean and locating
-  pocket, is fitted. The front M5 hold-down screw still has to go in.
+  pocket, is fitted, along with the front M5 hold-down screw.
 - **Still to do:** cut a test thread and measure across 20 pitches. That's the
   real check on the 99-hole count and the whole setup. A 1% count error would
   show up as about 0.3 mm over 20 threads at 1.5 mm pitch.
