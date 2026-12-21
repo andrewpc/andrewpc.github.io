@@ -38,6 +38,8 @@ As fitted:
 The belt line matched the 3D-printed test fit, and the final belt alignment
 is done.
 
+![The Delta servo from inside the lathe's base, bolted to the back of the swinging plate, with its cables running out underneath](/assets/images/posts/boxford-lathe-servo-spindle-part-2/servo-behind-plate.jpg)
+
 ## Direction
 
 With the belt on, M3 ran the spindle backwards. I fixed it on the drive: in
@@ -183,6 +185,18 @@ The bottom of the wiring diagram in the previous section shows it.
 
 The machine now homes and runs normally, and pulling the ALRM wire trips the
 Spindle Motor Alarm.
+
+## The finished install
+
+The Delta drive is mounted at the bottom of the electrical panel, below the
+Masso. The slim DIN rail supply between them is the Mean Well 24 V unit for the
+drive's I/O.
+
+![The electrical panel: Masso G3 near the top, a power supply below it, then a row with terminals, the EMI filter and the slim 24 V DIN rail supply, and the Delta servo drive at the bottom](/assets/images/posts/boxford-lathe-servo-spindle-part-2/electrical-cabinet.jpg)
+
+The servo sits inside the base, with the spare cable length coiled next to it.
+
+![Inside the lathe's base: contactor, circuit breaker and 12 V supply on the DIN rail, coiled servo cables, and the servo on the right](/assets/images/posts/boxford-lathe-servo-spindle-part-2/servo-and-supply-in-base.jpg)
 
 ## Part 3
 
